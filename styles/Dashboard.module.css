@@ -1,0 +1,527 @@
+/* Dashboard Container */
+.dashboardContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  background-color: #e8e8e8;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* Header */
+.dashboardHeader {
+  background: #90EE90;
+  padding: 8px 20px;
+  margin: 0;
+  border-radius: 0;
+  border-bottom: 2px solid #7FDD7F;
+}
+
+.dashboardTitle {
+  color: #333;
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Main Content Layout */
+.dashboardContent {
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: 15px;
+  padding: 15px;
+  align-items: start;
+}
+
+/* Left Column - Calendar */
+.leftColumn {
+  background: white;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+}
+
+.calendarSection {
+  width: 100%;
+}
+
+.calendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #90EE90;
+  padding: 8px 12px;
+  border-radius: 8px 8px 0 0;
+  margin: 0;
+}
+
+.monthYear {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.navButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+}
+
+.navButton:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.calendarGrid {
+  width: 100%;
+  padding: 10px;
+}
+
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  margin-bottom: 5px;
+}
+
+.weekDay {
+  text-align: center;
+  font-weight: 600;
+  color: #666;
+  padding: 6px 2px;
+  font-size: 0.8rem;
+  background: #f8f9fa;
+}
+
+.daysContainer {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+}
+
+.dayCell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+}
+
+.validDay {
+  color: #333;
+}
+
+.validDay:hover {
+  background-color: #e9ecef;
+}
+
+.emptyDay {
+  cursor: default;
+  background: transparent;
+  border: none;
+}
+
+.today {
+  background-color: #90EE90;
+  color: #333;
+  font-weight: bold;
+}
+
+.selected {
+  background-color: #28a745;
+  color: white;
+  font-weight: bold;
+}
+
+.legend {
+  margin: 15px 10px 10px 10px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.legendText {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.monthlyReportBtn {
+  width: calc(100% - 20px);
+  background: #D2691E;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin: 10px;
+  font-weight: 600;
+}
+
+.monthlyReportBtn:hover {
+  background: #B8860B;
+}
+
+/* Center Column */
+.centerColumn {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+}
+
+.alertSection {
+  margin-bottom: 15px;
+}
+
+.alertBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.alertIcon {
+  color: #856404;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.alertContent {
+  font-size: 0.85rem;
+  color: #856404;
+  line-height: 1.4;
+}
+
+.upgradeLink {
+  color: #90EE90;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.currentMode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.modeLabel {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.modeValue {
+  color: #90EE90;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.refreshIcon {
+  color: #90EE90;
+  cursor: pointer;
+}
+
+.nutritionSection, .measuresSection {
+  margin-bottom: 20px;
+}
+
+.sectionTitle {
+  color: #D2691E;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-style: italic;
+}
+
+.mealsList, .measuresList {
+  margin-bottom: 12px;
+}
+
+.mealItem, .measureItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.mealItem:last-child, .measureItem:last-child {
+  border-bottom: none;
+}
+
+.mealIcon {
+  font-size: 1.1rem;
+  width: 20px;
+  text-align: center;
+}
+
+.mealName, .measureLabel {
+  flex: 1;
+  color: #333;
+  font-size: 0.85rem;
+}
+
+.mealCalories, .measureValue {
+  color: #90EE90;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.totalSection {
+  border-top: 1px solid #e9ecef;
+  padding-top: 10px;
+}
+
+.totalItem {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.measureActions {
+  margin-top: 8px;
+}
+
+.measureLink {
+  color: #90EE90;
+  text-decoration: underline;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Right Column */
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tipWidget, .contactsWidget {
+  background: white;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+}
+
+.tipTitle, .contactsTitle {
+  color: #333;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #B19CD9;
+  padding: 10px 15px;
+  border-radius: 8px 8px 0 0;
+  font-style: italic;
+}
+
+.contactsTitle {
+  background: #87CEEB;
+}
+
+.tipContent {
+  padding: 15px;
+}
+
+.tipContent p {
+  color: #666;
+  line-height: 1.4;
+  margin: 0 0 12px 0;
+  font-size: 0.85rem;
+}
+
+.tipRating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+}
+
+.ratingLabel {
+  color: #666;
+}
+
+.stars {
+  display: flex;
+  gap: 1px;
+}
+
+.starFilled {
+  color: #ffc107;
+}
+
+.starEmpty {
+  color: #e9ecef;
+}
+
+.ratingCount {
+  color: #666;
+  font-size: 0.75rem;
+}
+
+.tipActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tipActionLabel, .tipActionText {
+  color: #666;
+}
+
+.ratingStars {
+  display: flex;
+  gap: 1px;
+}
+
+.okButton {
+  background: #B19CD9;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.okButton:hover {
+  background: #9A7BC8;
+}
+
+.contactsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+  margin-top: 10px;
+}
+
+.settingsButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  color: #666;
+}
+
+.settingsButton:hover {
+  background: #f0f0f0;
+}
+
+.contactsContent {
+  padding: 0 15px 15px 15px;
+}
+
+.messageAlert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px;
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.messageNumber {
+  background: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.messageText {
+  color: #856404;
+}
+
+.newMessageButton {
+  background: #87CEEB;
+  color: #333;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  width: 100%;
+  font-weight: 600;
+}
+
+.newMessageButton:hover {
+  background: #6BB6D6;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .dashboardContent {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .leftColumn, .rightColumn {
+    order: 2;
+  }
+  
+  .centerColumn {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboardContainer {
+    padding: 0;
+  }
+  
+  .dashboardContent {
+    padding: 10px;
+    gap: 10px;
+  }
+}

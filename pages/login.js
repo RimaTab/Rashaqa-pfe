@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import Navbar from '../components/navbar';
+import FidaNavbar from '../components/RASHAQANavbar';
 import styles from '../styles/Login.module.css';
 
 export default function Login() {
@@ -10,7 +10,7 @@ export default function Login() {
     email: '',
     password: ''
   });
-  const [error, setError] = useState('');
+  const [error, setError] = useState({});
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -20,32 +20,61 @@ export default function Login() {
     });
   };
 
+  const [isLoading, setIsLoading] = useState(false);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     
-    // Validation simple
-    if (!formData.email || !formData.password) {
-      setError('Tous les champs sont obligatoires');
+    // Validation
+    const errors = {};
+    if (!formData.email.trim()) {
+      errors.email = 'L\'email est requis';
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      errors.email = 'Veuillez entrer un email valide';
+    }
+    if (!formData.password) {
+      errors.password = 'Le mot de passe est requis';
+    }
+    
+    if (Object.keys(errors).length > 0) {
+      setError(errors);
       return;
     }
     
+    setIsLoading(true);
+    
     try {
-      // Simulation d'envoi au backend
-      console.log('Données de connexion:', formData);
+      // Send login request to the API
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: formData.email.trim(),
+          password: formData.password
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        // Handle API validation errors
+        if (data.field) {
+          setError(data.message || 'Erreur de validation');
+          return;
+        }
+        throw new Error(data.message || 'Échec de la connexion');
+      }
+
+      // Save user data to localStorage
+      localStorage.setItem('userData', JSON.stringify(data.user));
       
-      // Simuler une réponse réussie du serveur
-      const mockUserData = {
-        id: '123',
-        email: formData.email,
-        name: 'Utilisateur',
-        // Autres données utilisateur factices pour le test
-      };
+      // Show success message
+      console.log('Connexion réussie:', data.user);
       
-      // Sauvegarder les données utilisateur dans le localStorage
-      localStorage.setItem('userData', JSON.stringify(mockUserData));
-      
-      // Vérifier s'il y a un quiz en cours
+      // Check if there's a quiz in progress
       const hasQuizInProgress = localStorage.getItem('quizAnswers') !== null;
       
       // Rediriger vers le profil après connexion réussie
@@ -64,13 +93,18 @@ export default function Login() {
 
   return (
     <>
-      <Navbar />
       <div className={styles.container}>
         <div className={styles.loginContainer}>
           <div className={styles.formContent}>
             <h1 className={styles.title} dangerouslySetInnerHTML={{ __html: '<font style="vertical-align: inherit;">Connexion</font>' }}></h1>
             
-            {error && <div className={styles.error}>{error}</div>}
+            {Object.keys(error).length > 0 && typeof error === 'object' && (
+              <div className={styles.error}>
+                {Object.values(error).map((err, index) => (
+                  <p key={index}>{err}</p>
+                ))}
+              </div>
+            )}
             
             <form onSubmit={handleSubmit} className={styles.form}>
               <div className={styles.formGroup}>
@@ -82,12 +116,22 @@ export default function Login() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Entrez votre email"
-                  className={styles.input}
+                  className={`${styles.input} ${error.email ? styles.inputError : ''}`}
+                  disabled={isLoading}
+                  autoComplete="username"
                 />
+                {error && error.field === 'email' && (
+                  <span className={styles.errorText}>{error.message}</span>
+                )}
               </div>
               
               <div className={styles.formGroup}>
-                <label htmlFor="password">Mot de passe</label>
+                <div className={styles.passwordLabelContainer}>
+                  <label htmlFor="password">Mot de passe</label>
+                  <Link href="/forgot-password" className={styles.forgotPasswordLink}>
+                    Mot de passe oublié ?
+                  </Link>
+                </div>
                 <input
                   type="password"
                   id="password"
@@ -95,12 +139,28 @@ export default function Login() {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="Entrez votre mot de passe"
-                  className={styles.input}
+                  className={`${styles.input} ${error.password ? styles.inputError : ''}`}
+                  disabled={isLoading}
+                  autoComplete="current-password"
                 />
+                {error && error.field === 'password' && (
+                  <span className={styles.errorText}>{error.message}</span>
+                )}
               </div>
               
-              <button type="submit" className={styles.button}>
-                CONNEXION
+              <button 
+                type="submit" 
+                className={`${styles.button} ${isLoading ? styles.buttonLoading : ''}`}
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <>
+                    <span className={styles.spinner}></span>
+                    Connexion en cours...
+                  </>
+                ) : (
+                  'Se connecter'
+                )}
               </button>
             </form>
             

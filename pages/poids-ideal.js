@@ -17,12 +17,12 @@ export default function PoidsIdeal() {
       setError('Veuillez sélectionner votre genre');
       return false;
     }
-    if (!formData.age || formData.age <= 0) {
-      setError('Veuillez entrer un âge valide (supérieur à 0)');
+    if (!formData.age || formData.age < 1 || formData.age > 80) {
+      setError('Veuillez entrer un âge valide (entre 1 et 80 ans)');
       return false;
     }
-    if (!formData.height || formData.height <= 0) {
-      setError('Veuillez entrer une taille valide');
+    if (!formData.height || formData.height < 100 || formData.height > 250) {
+      setError('Veuillez entrer une taille valide (en cm, entre 100 et 250)');
       return false;
     }
     setError('');
@@ -196,8 +196,8 @@ export default function PoidsIdeal() {
                   value={formData.height}
                   onChange={handleInputChange}
                   placeholder="170"
-                  min="1"
-                  max="300"
+                  min="100"
+                  max="250"
                   className="w-full px-4 py-3 text-lg text-black border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
                 <div className="absolute inset-y-0 right-4 flex items-center">

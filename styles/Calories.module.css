@@ -1,0 +1,956 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  background-image: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 107, 107, 0.05) 100%);
+  padding: 20px;
+}
+
+.header {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #3a5a40;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.mainContent {
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Calendrier */
+.calendarSection {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  height: fit-content;
+}
+
+.calendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.navButton {
+  background-color: #3a5a40;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.navButton:hover {
+  background-color: #2d4532;
+  transform: scale(1.1);
+}
+
+.monthTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #3a5a40;
+  margin: 0;
+  text-align: center;
+  flex: 1;
+}
+
+.calendar {
+  margin-bottom: 20px;
+}
+
+.dayHeaders {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 5px;
+}
+
+.dayHeader {
+  text-align: center;
+  font-weight: 600;
+  color: #666;
+  padding: 8px 4px;
+  font-size: 0.9rem;
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.dayCell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.validDay {
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.validDay:hover {
+  background-color: #e9ecef;
+}
+
+.emptyDay {
+  background-color: transparent;
+}
+
+.today {
+  background-color: #3a5a40 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.selected {
+  background-color: #ff6b6b !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.monthlyReportButton {
+  width: 100%;
+  background-color: #8B4513;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.monthlyReportButton:hover {
+  background-color: #7a3d0f;
+}
+
+/* Section principale */
+.mainSection {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.foodAddSection {
+  margin-bottom: 20px;
+}
+
+.foodAddHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.foodAddHeader span {
+  font-size: 0.9rem;
+  color: #666;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.foodAddHeader span:hover {
+  color: #3a5a40;
+}
+
+.foodAddInput {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.foodInput {
+  flex: 1;
+  min-width: 300px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.foodInput:focus {
+  outline: none;
+  border-color: #3a5a40;
+  box-shadow: 0 0 0 2px rgba(58, 90, 64, 0.2);
+}
+
+.okButton {
+  background-color: #3a5a40;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.okButton:hover {
+  background-color: #2d4532;
+}
+
+.scanButton {
+  background-color: #3a5a40;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 15px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.scanButton:hover {
+  background-color: #2d4532;
+}
+
+/* Sections des repas */
+.mealsSection {
+  margin-bottom: 20px;
+}
+
+.mealCard {
+  margin-bottom: 15px;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mealHeader {
+  background-color: #f8f9fa;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.mealIcon {
+  font-size: 1.2rem;
+}
+
+.mealName {
+  color: #333;
+}
+
+.mealCalories {
+  color: #3a5a40;
+  margin-left: auto;
+}
+
+.mealFoods {
+  padding: 10px 15px;
+  min-height: 40px;
+}
+
+.foodItem {
+  padding: 5px 0;
+  color: #666;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.foodItem:last-child {
+  border-bottom: none;
+}
+
+/* Total des calories */
+.totalSection {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.totalCalories {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Sections des repas */
+.mealsSection {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.mealCard {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.mealCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.mealHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.mealIcon {
+  font-size: 1.2rem;
+}
+
+.mealName {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.mealCalories {
+  color: #3a5a40;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.mealFoods {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.foodItem {
+  background: #f8f9fa;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #666;
+  border-left: 3px solid #3a5a40;
+}
+
+.calculateButton {
+  background: none;
+  border: none;
+  color: #3a5a40;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.calculateButton:hover {
+  color: #2d4532;
+}
+
+/* Section activités */
+.activitiesSection {
+  margin-bottom: 20px;
+}
+
+.activitiesSection h3 {
+  color: #3a5a40;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.activityInputs {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.activitySelect,
+.intensityInput,
+.effortSelect,
+.durationInput,
+.timeUnitSelect,
+.caloriesInput {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.activitySelect {
+  min-width: 150px;
+}
+
+.intensityInput {
+  min-width: 100px;
+}
+
+.effortSelect {
+  min-width: 120px;
+}
+
+.durationInput {
+  width: 80px;
+}
+
+.timeUnitSelect {
+  width: 60px;
+}
+
+.caloriesInput {
+  width: 100px;
+}
+
+.activitiesList {
+  margin-bottom: 15px;
+}
+
+.activitiesHeader {
+  background-color: #e8f5e8;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #3a5a40;
+  margin-bottom: 10px;
+}
+
+.activityItem {
+  padding: 8px 10px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.totalActivities {
+  padding: 10px;
+  background-color: #f0f8f0;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #3a5a40;
+}
+
+/* Section commentaire */
+.commentSection {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.commentSection h3 {
+  color: #3a5a40;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.commentTextarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 15px;
+}
+
+.commentTextarea:focus {
+  outline: none;
+  border-color: #3a5a40;
+  box-shadow: 0 0 0 2px rgba(58, 90, 64, 0.2);
+}
+
+.saveCommentButton {
+  background-color: #3a5a40;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 20px;
+}
+
+.saveCommentButton:hover {
+  background-color: #2d4532;
+}
+
+.personalGoal {
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.personalGoal h3 {
+  margin: 0;
+  color: #3a5a40;
+  font-size: 1.1rem;
+}
+
+/* Modal de recherche d'aliments */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modalHeader {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #3a5a40;
+  margin: 0;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #666;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.closeButton:hover {
+  background-color: #e9ecef;
+  color: #333;
+}
+
+.modalContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.searchSection {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.searchIcon {
+  font-size: 2rem;
+}
+
+.searchInput {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.searchInput span {
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+}
+
+.searchField {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.searchField:focus {
+  outline: none;
+  border-color: #3a5a40;
+  box-shadow: 0 0 0 2px rgba(58, 90, 64, 0.2);
+}
+
+.searchButton {
+  background-color: #3a5a40;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.searchButton:hover {
+  background-color: #2d4532;
+}
+
+.resultsSection {
+  margin-bottom: 20px;
+}
+
+.foodResult {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: all 0.3s;
+}
+
+.foodResult:hover {
+  background-color: #f8f9fa;
+}
+
+.foodCheckbox {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.foodCheckbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.foodDetails {
+  flex: 1;
+}
+
+.foodName {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.foodOptions {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.optionRow:last-child {
+  margin-bottom: 0;
+}
+
+.optionRow span {
+  font-size: 0.9rem;
+  color: #666;
+  white-space: nowrap;
+}
+
+.quantitySelect,
+.unitSelect {
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background-color: white;
+}
+
+.amountInput {
+  width: 60px;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.weight {
+  color: #666;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.mealIcons {
+  display: flex;
+  gap: 8px;
+}
+
+.mealIcon {
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.mealIcon:hover {
+  background-color: #e9ecef;
+  transform: scale(1.1);
+}
+
+.selectedMeal {
+  background-color: #3a5a40 !important;
+  color: white !important;
+  border-radius: 8px;
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(58, 90, 64, 0.3);
+}
+
+.modalActions {
+  padding: 20px;
+  border-top: 1px solid #dee2e6;
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: center;
+}
+
+.addButton {
+  background-color: #3a5a40;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.addButton:hover:not(:disabled) {
+  background-color: #2d4532;
+  transform: translateY(-2px);
+}
+
+.addButton:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive pour la modal */
+@media (max-width: 768px) {
+  .modalOverlay {
+    padding: 10px;
+  }
+  
+  .modal {
+    max-height: 95vh;
+  }
+  
+  .modalHeader {
+    padding: 15px;
+  }
+  
+  .modalTitle {
+    font-size: 1.3rem;
+  }
+  
+  .modalContent {
+    padding: 15px;
+  }
+  
+  .searchSection {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .searchInput {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .searchField {
+    min-width: auto;
+  }
+  
+  .optionRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .quantitySelect,
+  .unitSelect,
+  .amountInput {
+    width: 100%;
+    max-width: 200px;
+  }
+  
+  .modalActions {
+    padding: 15px;
+  }
+  
+  .addButton {
+    width: 100%;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .mainContent {
+    grid-template-columns: 250px 1fr 250px;
+  }
+}
+
+@media (max-width: 992px) {
+  .mainContent {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .calendarSection {
+    order: 2;
+  }
+  
+  .mainSection {
+    order: 1;
+  }
+  
+  .commentSection {
+    order: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .header {
+    padding: 15px;
+  }
+  
+  .title {
+    font-size: 1.4rem;
+  }
+  
+  .foodAddInput {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .foodInput {
+    min-width: auto;
+  }
+  
+  .activityInputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .activitySelect,
+  .intensityInput,
+  .effortSelect {
+    min-width: auto;
+  }
+  
+  .totalCalories {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendarHeader {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .monthTitle {
+    font-size: 0.9rem;
+  }
+  
+  .dayCell {
+    font-size: 0.8rem;
+  }
+  
+  .mealHeader {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+  
+  .foodAddHeader {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}

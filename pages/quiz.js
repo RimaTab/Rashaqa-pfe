@@ -70,9 +70,20 @@ export default function Quiz() {
       question: "Quel est votre poids actuel ?",
       placeholder: "70",
       min: 30,
-      max: 300,
+      max: 250,
       unit: 'kg',
       description: "Votre poids actuel en kilogrammes"
+    },
+    {
+      id: 'ideal_weight',
+      type: 'number',
+      inputType: 'number',
+      question: "Quel est votre poids idéal pour vous ?",
+      placeholder: "65",
+      min: 30,
+      max: 250,
+      unit: 'kg',
+      description: "Le poids que vous considérez comme idéal pour vous (en kilogrammes)"
     },
     {
       id: 'activity',
@@ -149,6 +160,56 @@ export default function Quiz() {
   };
 
   const handleNext = async () => {
+    // Validation spécifique pour la question de l'âge (index 2)
+    if (questions[currentQuestion].id === 'age') {
+      const ageValue = parseInt(selectedOption, 10);
+      if (isNaN(ageValue) || ageValue < 1 || ageValue > 80) {
+        setError('Veuillez entrer un âge valide entre 1 et 80 ans.');
+        return;
+      }
+    }
+    // Validation spécifique pour la question de la taille (index 3)
+    if (questions[currentQuestion].id === 'height') {
+      const heightValue = parseInt(selectedOption, 10);
+      if (isNaN(heightValue) || heightValue < 100 || heightValue > 250) {
+        setError('Veuillez entrer une taille valide entre 100 et 250 cm.');
+        return;
+      }
+    }
+    // Validation spécifique pour la question du poids (index 4)
+    if (questions[currentQuestion].id === 'weight') {
+      const weightValue = parseInt(selectedOption, 10);
+      if (isNaN(weightValue) || weightValue < 30 || weightValue > 250) {
+        setError('Veuillez entrer un poids valide entre 30 et 250 kg.');
+        return;
+      }
+    }
+    // Validation spécifique pour la question du poids idéal
+    if (questions[currentQuestion].id === 'ideal_weight') {
+      const idealWeightValue = parseInt(selectedOption, 10);
+      if (isNaN(idealWeightValue) || idealWeightValue < 30 || idealWeightValue > 250) {
+        setError('Veuillez entrer un poids idéal valide entre 30 et 250 kg.');
+        return;
+      }
+    }
+    // Validation spécifique pour la question du nombre de repas par jour
+    if (questions[currentQuestion].id === 'meals_per_day') {
+      const mealsValue = parseInt(selectedOption, 10);
+      if (isNaN(mealsValue) || mealsValue < 1 || mealsValue > 8) {
+        setError('Veuillez entrer un nombre de repas valide entre 1 et 8.');
+        return;
+      }
+    }
+    // Validation spécifique pour la question des allergies alimentaires
+    if (questions[currentQuestion].id === 'allergies' && selectedOption) {
+      // Autoriser lettres, espaces, virgules, accents
+      const regex = /^[A-Za-zÀ-ÖØ-öø-ÿ ,]+$/u;
+      if (!regex.test(selectedOption)) {
+        setError('Veuillez entrer uniquement des caractères alphabétiques, espaces ou virgules.');
+        return;
+      }
+    }
+    setError('');
     // Sauvegarder la réponse actuelle
     const updatedAnswers = {
       ...answers,

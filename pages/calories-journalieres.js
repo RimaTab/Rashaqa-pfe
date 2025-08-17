@@ -73,6 +73,10 @@ export default function CaloriesJournalieres() {
       alert('Veuillez remplir tous les champs');
       return;
     }
+    if (parseInt(formData.age, 10) < 1 || parseInt(formData.age, 10) > 80) {
+      alert('Veuillez entrer un âge valide entre 1 et 80 ans');
+      return;
+    }
 
     // Conversion des unités si nécessaire
     let heightCm = parseFloat(formData.height);

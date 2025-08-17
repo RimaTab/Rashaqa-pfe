@@ -1,0 +1,551 @@
+/* Dashboard Container */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Header Banner */
+.headerBanner {
+  background: linear-gradient(135deg, #8B7355 0%, #A0956B 100%);
+  color: white;
+  padding: 16px 0;
+  text-align: center;
+}
+
+.bannerContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.bannerIcon {
+  font-size: 2rem;
+}
+
+.bannerTitle {
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Page Header */
+.pageHeader {
+  background: #e8f5e8;
+  padding: 12px 0;
+  text-align: left;
+}
+
+.pageTitle {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #6B8E23;
+  margin: 0;
+  padding-left: 20px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Main Layout */
+.mainLayout {
+  display: grid;
+  grid-template-columns: 250px 1fr 280px;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+/* Left Column - Calendar */
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.calendarWidget {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.calendarNav {
+  background: #6B8E23;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.calendarNav:hover {
+  background: #5a7a1f;
+}
+
+.calendarMonth {
+  font-weight: 600;
+  color: #333;
+}
+
+.calendarGrid {
+  margin-bottom: 16px;
+}
+
+.calendarDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.dayHeader {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #666;
+  padding: 4px;
+}
+
+.calendarDates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calendarDate {
+  text-align: center;
+  padding: 6px 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.calendarDate:hover {
+  background: #f0f0f0;
+}
+
+.selectedDate {
+  background: #6B8E23;
+  color: white;
+}
+
+.selectedDate:hover {
+  background: #5a7a1f;
+}
+
+.emptyDate {
+  cursor: default;
+}
+
+.emptyDate:hover {
+  background: transparent;
+}
+
+.calendarLegend {
+  margin-bottom: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #eee;
+}
+
+.legendItem {
+  display: flex;
+  border: none;
+}
+
+.today {
+  background-color: #90EE90;
+  color: #333;
+  font-weight: bold;
+}
+
+.selected {
+  background-color: #28a745;
+  color: white;
+  font-weight: bold;
+}
+
+.legend {
+  margin: 15px 0 10px 0;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.legendText {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 600;
+}
+
+.monthlyReportBtn {
+  width: 100%;
+  background: #8B4513;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.monthlyReportBtn:hover {
+  background: #A0522D;
+}
+
+/* Center Column */
+.centerColumn {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.alertSection {
+  margin-bottom: 20px;
+}
+
+.alertBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  padding: 12px;
+}
+
+.alertIcon {
+  color: #856404;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.alertContent {
+  font-size: 0.9rem;
+  color: #856404;
+  line-height: 1.4;
+}
+
+.upgradeLink {
+  color: #90EE90;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.currentMode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.modeLabel {
+  font-weight: 600;
+  color: #333;
+}
+
+.modeValue {
+  color: #666;
+}
+
+.refreshIcon {
+  color: #666;
+  cursor: pointer;
+}
+
+.nutritionSection, .measuresSection {
+  margin-bottom: 25px;
+}
+
+.sectionTitle {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mealsList, .measuresList {
+  margin-bottom: 15px;
+}
+
+.mealItem, .measureItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.mealItem:last-child, .measureItem:last-child {
+  border-bottom: none;
+}
+
+.mealIcon {
+  font-size: 1.2rem;
+  width: 24px;
+  text-align: center;
+}
+
+.mealName, .measureLabel {
+  flex: 1;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.mealCalories, .measureValue {
+  color: #90EE90;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.totalSection {
+  border-top: 2px solid #e9ecef;
+  padding-top: 15px;
+}
+
+.totalItem {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.measureActions {
+  margin-top: 10px;
+}
+
+.measureLink {
+  color: #90EE90;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* Right Column */
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tipWidget, .contactsWidget {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tipTitle, .contactsTitle {
+  color: #8B4513;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #90EE90;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: -15px -15px 12px -15px;
+}
+
+.tipContent p {
+  color: #666;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.tipRating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+}
+
+.ratingLabel {
+  color: #666;
+}
+
+.stars {
+  display: flex;
+  gap: 1px;
+}
+
+.starFilled {
+  color: #ffc107;
+}
+
+.starEmpty {
+  color: #e9ecef;
+}
+
+.ratingCount {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.tipActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.tipActionLabel, .tipActionText {
+  color: #666;
+}
+
+.ratingStars {
+  display: flex;
+  gap: 1px;
+}
+
+.okButton {
+  background: #8B4513;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.okButton:hover {
+  background: #A0522D;
+}
+
+.contactsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.settingsButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  color: #666;
+}
+
+.settingsButton:hover {
+  background: #f0f0f0;
+}
+
+.messageAlert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px;
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.messageNumber {
+  background: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.messageText {
+  color: #856404;
+}
+
+.newMessageButton {
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.messageText {
+  color: #8B4513;
+}
+
+.newMessageButton {
+  background: #4682B4;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.newMessageButton:hover {
+  background: #4169E1;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .mainLayout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .nutritionStats {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .bannerTitle {
+    font-size: 1.2rem;
+  }
+  
+  .pageTitle {
+    font-size: 1.1rem;
+  }
+  
+  .mainLayout {
+    padding: 0 16px;
+  }
+}

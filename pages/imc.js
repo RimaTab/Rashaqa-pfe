@@ -16,16 +16,16 @@ export default function IMC() {
       setError('Veuillez sélectionner votre genre');
       return false;
     }
-    if (!formData.age || formData.age <= 0) {
-      setError('Veuillez entrer un âge valide (supérieur à 0)');
+    if (!formData.age || formData.age < 1 || formData.age > 80) {
+      setError('Veuillez entrer un âge valide (entre 1 et 80 ans)');
       return false;
     }
-    if (!formData.height || formData.height <= 0) {
-      setError('Veuillez entrer une taille valide (en cm, supérieure à 0)');
+    if (!formData.height || formData.height < 100 || formData.height > 250) {
+      setError('Veuillez entrer une taille valide (en cm, entre 100 et 250)');
       return false;
     }
-    if (!formData.weight || formData.weight <= 0) {
-      setError('Veuillez entrer un poids valide (en kg, supérieur à 0)');
+    if (!formData.weight || formData.weight < 30 || formData.weight > 250) {
+      setError('Veuillez entrer un poids valide (en kg, entre 30 et 250)');
       return false;
     }
     setError('');

@@ -34,11 +34,19 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 w-full bg-white px-6 py-4 shadow-md z-50 flex items-center justify-between">
       <div className="flex items-center space-x-8">
-        <Link href="/" className="text-3xl font-bold text-rose-800">RASHAQA</Link>
+        <Link href="/" className="flex items-center space-x-2">
+          <img 
+            src="/logoo.png" 
+            alt="RASHAQA Logo" 
+            width="40"
+            height="40"
+            className="rounded-full object-cover"
+            style={{ width: '40px', height: '40px' }}
+          />
+          <span className="text-3xl font-bold text-rose-800">RASHAQA</span>
+        </Link>
         <div className="hidden md:flex space-x-7 text-sm text-gray-700">
           <Link href="/programme">Programme</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/conseils">Conseils</Link>
           <div className="relative" ref={recettesMenuRef}>
             <button
               onClick={() => {
@@ -140,7 +148,6 @@ export default function Navbar() {
             <MessageSquare className="mr-2" size={18} /> Conseil IA
           </Link>
           <Link href="/programme">Programme</Link>
-          <Link href="/services">Services</Link>
           <Link href="/conseils">Conseils</Link>
           <div className="border-t pt-2">
             <button

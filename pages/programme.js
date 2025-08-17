@@ -49,8 +49,7 @@ export default function Programme() {
 
         <div className={styles.customizationSection}>
           <div className={styles.imageContainer}>
-            <img src="/ppp.webp" alt="Aperçu du menu" className={styles.menuImage} />
-            <div className={styles.imageDimensions}>566 × 666</div>
+            <img src="ppp.webp" alt="Aperçu du menu" className={styles.menuImage} />
           </div>
 
           <div className={styles.customizationText}>
@@ -60,7 +59,10 @@ export default function Programme() {
               que vous aimez. Découvrez le menu qui vous plait dans les prochains 
               jours et personnalisez-le selon vos préférences.
             </p>
-            <button className={styles.customizeButton}>
+            <button 
+              className={styles.customizeButton}
+              onClick={() => router.push('/login')}
+            >
               Je découvre mon menu
             </button>
           </div>

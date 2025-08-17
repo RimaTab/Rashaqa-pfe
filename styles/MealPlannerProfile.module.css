@@ -1,0 +1,440 @@
+/* Container */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Header */
+.header {
+  background-color: white;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 0;
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 60px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.logoIcon {
+  font-size: 1.5rem;
+}
+
+.logoText {
+  color: #333;
+}
+
+.nav {
+  display: flex;
+  gap: 30px;
+}
+
+.navLink {
+  text-decoration: none;
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navLink:hover {
+  color: #333;
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.notificationBadge {
+  background-color: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.languageFlags {
+  display: flex;
+  gap: 5px;
+}
+
+.flag {
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.userMenu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #333;
+}
+
+.logoutBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.logoutBtn:hover {
+  background-color: #f0f0f0;
+}
+
+/* Main Content */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Action Buttons */
+.actionButtons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.primaryBtn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.primaryBtn:hover {
+  background-color: #218838;
+}
+
+.secondaryBtn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.secondaryBtn:hover {
+  background-color: #5a6268;
+}
+
+.tertiaryBtn {
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.tertiaryBtn:hover {
+  background-color: #138496;
+}
+
+/* Alert */
+.alert {
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  color: #856404;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+/* Week Navigation */
+.weekNavigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.navButton {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.navButton:hover {
+  background-color: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.weekTitle {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+/* Print Section */
+.printSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.printBtn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.printBtn:hover {
+  background-color: #218838;
+}
+
+.templateLink {
+  color: #007bff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.templateLink:hover {
+  text-decoration: underline;
+}
+
+/* Meal Planning Grid */
+.mealGrid {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.gridHeader {
+  display: grid;
+  grid-template-columns: 150px repeat(4, 1fr);
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #e9ecef;
+}
+
+/* Day column spacing handled by grid layout */
+
+.mealHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px;
+  border-right: 1px solid #e9ecef;
+  background-color: #f8f9fa;
+}
+
+.mealHeader:last-child {
+  border-right: none;
+}
+
+.mealIcon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.mealName {
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.dayRow {
+  display: grid;
+  grid-template-columns: 150px repeat(4, 1fr);
+  border-bottom: 1px solid #e9ecef;
+}
+
+.dayRow:last-child {
+  border-bottom: none;
+}
+
+.dayLabel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 10px;
+  background-color: #f8f9fa;
+  border-right: 1px solid #e9ecef;
+  min-height: 120px;
+}
+
+.dayName {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.dayDate {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.mealCell {
+  padding: 10px;
+  border-right: 1px solid #e9ecef;
+  min-height: 120px;
+}
+
+.mealCell:last-child {
+  border-right: none;
+}
+
+.mealInput {
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  border: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #333;
+  background-color: transparent;
+  outline: none;
+  padding: 8px;
+}
+
+.mealInput::placeholder {
+  color: #adb5bd;
+  font-style: italic;
+}
+
+.mealInput:focus {
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .headerContent {
+    flex-direction: column;
+    height: auto;
+    padding: 10px 20px;
+    gap: 10px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .actionButtons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .weekNavigation {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .printSection {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mealGrid {
+    overflow-x: auto;
+  }
+
+  .gridHeader,
+  .dayRow {
+    grid-template-columns: 120px repeat(4, 200px);
+    min-width: 920px;
+  }
+
+  .dayLabel {
+    min-height: 100px;
+    padding: 15px 8px;
+  }
+
+  .mealHeader {
+    padding: 15px 8px;
+  }
+
+  .mealCell {
+    padding: 8px;
+    min-height: 100px;
+  }
+
+  .mealInput {
+    min-height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 15px;
+  }
+
+  .weekTitle {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .gridHeader,
+  .dayRow {
+    grid-template-columns: 100px repeat(4, 180px);
+    min-width: 820px;
+  }
+}

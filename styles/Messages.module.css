@@ -1,0 +1,302 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.mainContent {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  background: #f8f9fa;
+  border-right: 1px solid #e0e0e0;
+  padding: 0;
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 15px;
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.logoSection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  font-size: 1.5rem;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin: 0;
+}
+
+.settingsIcon {
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #666;
+}
+
+.menuList {
+  padding: 0;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border-bottom: 1px solid #e8e8e8;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.menuItem:hover {
+  background-color: #e8f4f8;
+}
+
+.menuText {
+  font-size: 0.9rem;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.notificationBadge {
+  background: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.contactsSection {
+  padding: 15px;
+}
+
+.contactsBox {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.forumText {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.forumText strong {
+  color: #4a5568;
+}
+
+.blackList {
+  text-align: center;
+  padding: 8px;
+}
+
+.blackListText {
+  font-size: 0.85rem;
+  color: #666;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Content Area Styles */
+.contentArea {
+  padding: 0;
+  background: white;
+}
+
+.messageHeader {
+  background: #f8f9fa;
+  padding: 20px 25px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.messageTitle {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #8B4513;
+  margin: 0;
+}
+
+.messageForm {
+  padding: 25px;
+}
+
+.contactInfo {
+  margin-bottom: 25px;
+}
+
+.contactText {
+  font-size: 0.95rem;
+  color: #4a5568;
+}
+
+.contactText strong {
+  color: #2d3748;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 8px;
+}
+
+.pseudoInput {
+  width: 100%;
+  max-width: 300px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.pseudoInput:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.messageTextarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 150px;
+  transition: border-color 0.2s;
+}
+
+.messageTextarea:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.buttonContainer {
+  margin-top: 20px;
+}
+
+.sendButton {
+  background: #82c341;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.sendButton:hover {
+  background: #6ba82f;
+}
+
+.sendButton:active {
+  transform: translateY(1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .mainContent {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .sidebarHeader {
+    padding: 15px;
+  }
+  
+  .title {
+    font-size: 1rem;
+  }
+  
+  .messageForm {
+    padding: 20px;
+  }
+  
+  .pseudoInput {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 5px;
+  }
+  
+  .sidebarHeader {
+    padding: 12px;
+  }
+  
+  .title {
+    font-size: 0.9rem;
+  }
+  
+  .messageForm {
+    padding: 15px;
+  }
+  
+  .messageHeader {
+    padding: 15px;
+  }
+  
+  .messageTitle {
+    font-size: 1.1rem;
+  }
+}
